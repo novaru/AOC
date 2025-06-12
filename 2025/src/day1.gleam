@@ -8,14 +8,14 @@ import utils
 pub fn solution() {
   let lines = utils.read_lines(1)
 
-  let part1 = solve_part1(lines)
+  let part1 = part1(lines)
   io.println("Day 1 - Part 1: " <> int.to_string(part1))
 
-  let part2 = solve_part2(lines)
+  let part2 = part2(lines)
   io.println("Day 1 - Part 2: " <> int.to_string(part2))
 }
 
-pub fn solve_part1(lines: List(String)) -> Int {
+pub fn part1(lines: List(String)) -> Int {
   lines
   |> list.fold(#(50, 0), fn(state, line) {
     let #(current_dial, count) = state
@@ -34,7 +34,7 @@ pub fn solve_part1(lines: List(String)) -> Int {
   |> fn(result) { result.1 }
 }
 
-pub fn solve_part2(lines: List(String)) -> Int {
+pub fn part2(lines: List(String)) -> Int {
   lines
   |> list.fold(#(50, 0), fn(state, line) {
     let #(current_dial, count) = state
